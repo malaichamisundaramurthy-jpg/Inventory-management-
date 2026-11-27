@@ -1,19 +1,31 @@
 import React from 'react'
+import { Menu, Package } from 'lucide-react'
 
-const Navbar = () => {
+const Navbar = ({ toggleSidebar }) => {
+
   return (
-    <nav>
-      <h2>Inventory Management System</h2>
+    <nav className="top-navbar">
 
-      <ul>
-        <li>Home</li>
-        <li>Products</li>
-        <li>Categories</li>
-        <li>Stock</li>
-        <li>Suppliers</li>
-        <li>Orders</li>
-        <li>Login</li>
-      </ul>
+      <div className="navbar-left">
+
+        <button
+          className="menu-btn"
+          onClick={toggleSidebar}
+        >
+          <Menu size={24} />
+        </button>
+
+        <h2>
+          <Package size={25} />
+          Inventory Management System
+        </h2>
+
+      </div>
+
+      <div className="navbar-right">
+        <span>Admin</span>
+      </div>
+
     </nav>
   )
 }

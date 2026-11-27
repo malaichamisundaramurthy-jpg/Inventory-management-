@@ -1,23 +1,58 @@
 import React from 'react'
+import { NavLink } from 'react-router-dom'
 
-const Sidebar = () => {
+import {
+  LayoutDashboard,
+  Package,
+  PlusCircle,
+  Truck,
+  BarChart3
+} from 'lucide-react'
+
+const Sidebar = ({ isOpen, closeSidebar }) => {
+  const menuItems = [
+    { name: 'Dashboard', path: '/', icon: LayoutDashboard },
+    { name: 'Products', path: '/products', icon: Package },
+    { name: 'Add Product', path: '/add-product', icon: PlusCircle },
+    { name: 'Suppliers', path: '/suppliers', icon: Truck },
+    { name: 'Reports', path: '/reports', icon: BarChart3 }
+  ]
+
   return (
-    <div className="sidebar">
-      <h2>📦 Inventory</h2>
+    <>
+      <aside className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}>
+        <h2>📦 Inventory</h2>
 
-      <ul>
-        <li>🏠 Dashboard</li>
-        <li>📦 Products</li>
-        <li>➕ Add Products</li>
-        <li>📂 Categories</li>
-        <li>📊 Stock Management</li>
-        <li>🏭 Suppliers</li>
-        <li>🛒 Purchase Orders</li>
-        <li>💰 Sales</li>
-        <li>📈 Reports</li>
-        <li>⚙️ Settings</li>
-      </ul>
-    </div>
+        <ul>
+          {menuItems.map((item) => {
+            const Icon = item.icon
+
+            return (
+              <li key={item.path}>
+                <NavLink
+                  to={item.path}
+                  end={item.path === '/'}
+                  onClick={closeSidebar}
+                  className={({ isActive }) =>
+                    isActive ? 'active-menu' : ''
+                  }
+                >
+                  <Icon size={20} />
+                  <span>{item.name}</span>
+                </NavLink>
+              </li>
+            )
+          })}
+        </ul>
+      </aside>
+
+      {isOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={closeSidebar}
+        ></div>
+      )}
+    </>
   )
 }
 

@@ -1,18 +1,50 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
+
+import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
+
 import Dashboard from './pages/Dashboard'
+import Products from './pages/Products'
+import AddProduct from './pages/AddProduct'
+import Suppliers from './pages/Suppliers'
+import Reports from './pages/Reports'
+
 import './App.css'
 
 function App() {
-  return (
-    <div className="layout">
-      <Sidebar />
+  const [isOpen, setIsOpen] = useState(false)
 
-      <div className="main-content">
-        <Dashboard />
+  const toggleSidebar = () => {
+    setIsOpen(!isOpen)
+  }
+
+  const closeSidebar = () => {
+    setIsOpen(false)
+  }
+
+  return (
+    <div className="app-layout">
+      <Sidebar
+        isOpen={isOpen}
+        closeSidebar={closeSidebar}
+      />
+
+      <div className="main-area">
+        <Navbar toggleSidebar={toggleSidebar} />
+
+        <main className="page-content">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/add-product" element={<AddProduct />} />
+            <Route path="/suppliers" element={<Suppliers />} />
+            <Route path="/reports" element={<Reports />} />
+          </Routes>
+        </main>
       </div>
     </div>
   )
 }
 
-export default App 
+export default App
