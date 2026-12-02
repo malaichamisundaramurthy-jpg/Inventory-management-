@@ -1,3 +1,4 @@
+require('dotenv').config()
 
 const express = require('express')
 const cors = require('cors')
@@ -11,9 +12,8 @@ const taskRoutes = require('./routes/taskRoutes')
 
 const app = express()
 
-connectDB()
-
 app.use(helmet())
+
 app.use(cors({
   origin: 'http://localhost:5173'
 }))
@@ -29,8 +29,19 @@ app.use('/api/tasks', taskRoutes)
 
 app.use(errorMiddleware)
 
-const PORT = 5000
+const PORT = process.env.PORT || 5000
 
-app.listen(PORT, () => {
-  console.log(`Inventory management running at http://localhost:${PORT}`)
-})
+const startServer = async () => {
+  try {
+    await connectDB()
+
+    app.listen(PORT, () => {
+      console.log(`Inventory management running at http://localhost:${PORT}`)
+    })
+  } catch (error) {
+    console.error('Server startup failed:', error.message)
+    process.exit(1)
+  }
+}
+
+startServer()

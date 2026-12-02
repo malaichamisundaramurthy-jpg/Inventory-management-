@@ -1,20 +1,29 @@
-
-const express = require('express')
-const router = express.Router()
+const express = require('express');
+const router = express.Router();
 
 const {
-  createTask,
-  getTasks,
-  getTaskById,
-  updateTask,
-  deleteTask
-} = require('../controllers/taskController')
+    createTask,
+    getTasks,
+    getTaskById,
+    updateTask,
+    deleteTask,
+    uploadTaskAttachment
+} = require('../controllers/taskController');
+
+const upload = require('../middleware/uploadMiddleware');
 
 // Task CRUD Routes
-router.post('/', createTask)
-router.get('/', getTasks)
-router.get('/:id', getTaskById)
-router.put('/:id', updateTask)
-router.delete('/:id', deleteTask)
+router.post('/', createTask);
+router.get('/', getTasks);
+router.get('/:id', getTaskById);
+router.put('/:id', updateTask);
+router.delete('/:id', deleteTask);
 
-module.exports = router
+// Task Attachment Upload Route
+router.post(
+    '/:id/attachment',
+    upload.single('attachment'),
+    uploadTaskAttachment
+);
+
+module.exports = router;
