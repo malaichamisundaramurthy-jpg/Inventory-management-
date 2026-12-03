@@ -1,23 +1,7 @@
 
-import React, { useEffect, useState } from 'react'
-import api from '../lib/axios'
+import React from 'react'
 
 const Dashboard = () => {
-  const [backendStatus, setBackendStatus] = useState(
-    'Checking backend connection...'
-  )
-
-  useEffect(() => {
-    api.get('/api/health')
-      .then((response) => {
-        setBackendStatus(response.data.message)
-      })
-      .catch((error) => {
-        console.error('Backend Error:', error)
-        setBackendStatus('Backend connection failed!')
-      })
-  }, [])
-
   return (
     <div className="p-6">
 
@@ -25,12 +9,8 @@ const Dashboard = () => {
         Dashboard
       </h1>
 
-      <p className="text-gray-500 mb-2">
+      <p className="text-gray-500 mb-6">
         Welcome to Inventory Management System
-      </p>
-
-      <p className="text-sm text-green-600 mb-6">
-        {backendStatus}
       </p>
 
       <div className="grid grid-cols-4 gap-5">

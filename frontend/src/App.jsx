@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 
 import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
@@ -10,12 +10,13 @@ import Products from './pages/Products'
 import AddProduct from './pages/AddProduct'
 import Suppliers from './pages/Suppliers'
 import Reports from './pages/Reports'
+import Login from './pages/Login'
+import Register from './pages/Register'
 
 import ErrorBoundary from './components/ErrorBoundary'
-
 import './App.css'
 
-function App() {
+function MainLayout() {
   const [isOpen, setIsOpen] = useState(false)
 
   const toggleSidebar = () => {
@@ -27,27 +28,39 @@ function App() {
   }
 
   return (
-    <ErrorBoundary>
-      <div className="app-layout">
-        <Sidebar
-          isOpen={isOpen}
-          closeSidebar={closeSidebar}
-        />
+    <div className="app-layout">
+      <Sidebar
+        isOpen={isOpen}
+        closeSidebar={closeSidebar}
+      />
 
-        <div className="main-area">
-          <Navbar toggleSidebar={toggleSidebar} />
+      <div className="main-area">
+        <Navbar toggleSidebar={toggleSidebar} />
 
-          <main className="page-content">
-            <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/products" element={<Products />} />
-              <Route path="/add-product" element={<AddProduct />} />
-              <Route path="/suppliers" element={<Suppliers />} />
-              <Route path="/reports" element={<Reports />} />
-            </Routes>
-          </main>
-        </div>
+        <main className="page-content">
+          <Routes>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/add-product" element={<AddProduct />} />
+            <Route path="/suppliers" element={<Suppliers />} />
+            <Route path="/reports" element={<Reports />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+        </main>
       </div>
+    </div>
+  )
+}
+
+function App() {
+  return (
+    <ErrorBoundary>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/*" element={<MainLayout />} />
+      </Routes>
     </ErrorBoundary>
   )
 }
