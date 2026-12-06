@@ -1,3 +1,4 @@
+
 const express = require('express');
 const router = express.Router();
 
@@ -10,18 +11,26 @@ const {
     uploadTaskAttachment
 } = require('../controllers/taskController');
 
+const protect = require('../middleware/authMiddleware');
+const authorizeRoles = require('../middleware/roleMiddleware');
 const upload = require('../middleware/uploadMiddleware');
 
-// Task CRUD Routes
-router.post('/', createTask);
-router.get('/', getTasks);
-router.get('/:id', getTaskById);
-router.put('/:id', updateTask);
-router.delete('/:id', deleteTask);
+// All routes require login
+router.use(protect);
 
-// Task Attachment Upload Route
+// Admin and Member can view tasks
+router.get('/', authorizeRoles('admin', 'member'), getTasks);
+router.get('/:id', authorizeRoles('admin', 'member'), getTaskById);
+
+// Only Admin can manage tasks
+router.post('/', authorizeRoles('admin'), createTask);
+router.put('/:id', authorizeRoles('admin'), updateTask);
+router.delete('/:id', authorizeRoles('admin'), deleteTask);
+
+// Only Admin can upload attachments
 router.post(
     '/:id/attachment',
+    authorizeRoles('admin'),
     upload.single('attachment'),
     uploadTaskAttachment
 );

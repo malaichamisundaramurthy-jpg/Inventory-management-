@@ -1,20 +1,28 @@
 
-const express = require('express')
-const router = express.Router()
+const express = require('express');
+const router = express.Router();
 
 const {
-  createUser,
-  getUsers,
-  getUserById,
-  updateUser,
-  deleteUser
-} = require('../controllers/userController')
+    createUser,
+    getUsers,
+    getUserById,
+    updateUser,
+    deleteUser
+} = require('../controllers/userController');
 
-// User CRUD Routes
-router.post('/', createUser)
-router.get('/', getUsers)
-router.get('/:id', getUserById)
-router.put('/:id', updateUser)
-router.delete('/:id', deleteUser)
+const protect = require('../middleware/authMiddleware');
+const authorizeRoles = require('../middleware/roleMiddleware');
 
-module.exports = router
+// All routes require login
+router.use(protect);
+
+// Only Admin can manage users
+router.use(authorizeRoles('admin'));
+
+router.post('/', createUser);
+router.get('/', getUsers);
+router.get('/:id', getUserById);
+router.put('/:id', updateUser);
+router.delete('/:id', deleteUser);
+
+module.exports = router;
