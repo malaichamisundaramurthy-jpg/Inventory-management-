@@ -10,6 +10,7 @@ import Products from './pages/Products'
 import AddProduct from './pages/AddProduct'
 import Suppliers from './pages/Suppliers'
 import Reports from './pages/Reports'
+import Workspace from './pages/Workspace'
 import Login from './pages/Login'
 import Register from './pages/Register'
 
@@ -44,6 +45,7 @@ function MainLayout() {
             <Route path="/add-product" element={<AddProduct />} />
             <Route path="/suppliers" element={<Suppliers />} />
             <Route path="/reports" element={<Reports />} />
+            <Route path="/workspace" element={<Workspace />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
         </main>

@@ -1,13 +1,43 @@
+
 const Task = require('../models/Task');
 const cloudinary = require('../config/cloudinary');
 const { Readable } = require('stream');
+const logger = require('../config/logger');
+const { getIO } = require('../config/socket');
+
+// Send workspace activity and save audit log
+const sendActivity = (req, action, task) => {
+    const activity = {
+        action,
+        message: `${req.user?.name || req.user?.email || 'User'} ${action.toLowerCase()} a task: ${task.title}`,
+        user: req.user?.name || req.user?.email || 'User',
+        taskId: task._id,
+        timestamp: new Date()
+    };
+
+    getIO().to('workspace').emit('activity:new', activity);
+
+    logger.info({
+        message: activity.message,
+        userId: req.user?._id?.toString(),
+        taskId: task._id.toString(),
+        action
+    });
+};
 
 // Create Task
 const createTask = async (req, res, next) => {
     try {
         const task = await Task.create(req.body);
+
+        sendActivity(req, 'Created', task);
+
         res.status(201).json(task);
     } catch (error) {
+        logger.error({
+            message: 'Task creation failed',
+            error: error.message
+        });
         next(error);
     }
 };
@@ -52,8 +82,14 @@ const updateTask = async (req, res, next) => {
             throw new Error('Task not found');
         }
 
+        sendActivity(req, 'Updated', task);
+
         res.json(task);
     } catch (error) {
+        logger.error({
+            message: 'Task update failed',
+            error: error.message
+        });
         next(error);
     }
 };
@@ -68,8 +104,14 @@ const deleteTask = async (req, res, next) => {
             throw new Error('Task not found');
         }
 
+        sendActivity(req, 'Deleted', task);
+
         res.json({ message: 'Task deleted successfully' });
     } catch (error) {
+        logger.error({
+            message: 'Task deletion failed',
+            error: error.message
+        });
         next(error);
     }
 };

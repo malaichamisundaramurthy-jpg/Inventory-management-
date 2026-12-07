@@ -7,7 +7,8 @@ import {
   Package,
   PlusCircle,
   Truck,
-  BarChart3
+  BarChart3,
+  Activity
 } from 'lucide-react'
 
 const Sidebar = ({ isOpen, closeSidebar }) => {
@@ -16,7 +17,8 @@ const Sidebar = ({ isOpen, closeSidebar }) => {
     { name: 'Products', path: '/products', icon: Package },
     { name: 'Add Product', path: '/add-product', icon: PlusCircle },
     { name: 'Suppliers', path: '/suppliers', icon: Truck },
-    { name: 'Reports', path: '/reports', icon: BarChart3 }
+    { name: 'Reports', path: '/reports', icon: BarChart3 },
+    { name: 'Workspace', path: '/workspace', icon: Activity }
   ]
 
   return (
